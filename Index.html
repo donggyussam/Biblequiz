@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 오늘의 시편 매일성경 퀴즈 🎯</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; background-color: #f0f4f8; padding: 20px; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .quiz-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h2 { color: #2c3e50; font-size: 1.3rem; margin-bottom: 20px; }
+        .btn { display: block; width: 100%; background-color: #3498db; color: white; border: none; padding: 12px; margin: 10px 0; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: 0.2s; }
+        .btn:hover { background-color: #2980b9; }
+        .result { font-weight: bold; font-size: 1.2rem; color: #e74c3c; margin-top: 15px; }
+        .next-btn { background-color: #2ecc71; color: white; display: none; margin-top: 15px; }
+        .next-btn:hover { background-color: #27ae60; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div id="quiz-box">
+        <h2 id="question">질문이 여기에 표시됩니다.</h2>
+        <div id="answer-buttons">
+            </div>
+        <div id="feedback" class="result"></div>
+        <button id="next-button" class="btn next-btn" onclick="nextQuestion()">다음 문제로 이동 ➡️</button>
+    </div>
+</div>
+
+<script>
+    // 💡 이 부분의 질문과 정답만 매일 시편 본문에 맞게 수정하시면 됩니다!
+    const quizData = [
+        {
+            question: "Q1. 오늘 시편 본문에서 시인이 처한 상황이나 중심 인물의 고백으로 알맞은 것은?",
+            answers: [
+                { text: "두려움 속에서 하나님을 원망하고 있다.", correct: false },
+                { text: "고통 가운데서도 하나님을 나의 피난처로 고백한다. 🛡️", correct: true },
+                { text: "자신의 능력을 자랑하고 있다.", correct: false }
+            ]
+        },
+        {
+            question: "Q2. [하나님의 성품] 오늘 본문에서 드러난 하나님의 성품은 무엇일까요?",
+            answers: [
+                { text: "우리의 부르짖음에 귀를 기울이시는 분 👂", correct: true },
+                { text: "지은 죄를 절대로 용서하지 않으시는 분", correct: false },
+                { text: "인간의 삶에 전혀 관심이 없으신 분", correct: false }
+            ]
+        },
+        {
+            question: "Q3. [하나님이 하신 일] 오늘 시인이 경험한 하나님의 구체적인 행동은?",
+            answers: [
+                { text: "원수들의 손에서 영혼을 건져주심 ⚔️", correct: true },
+                { text: "하늘에서 불을 내려 도시를 멸하심", correct: false }
+            ]
+        },
+        {
+            question: "Q4. [나의 적용] 오늘 말씀을 삶에 적용하기 위해 내가 스마트폰으로 가장 먼저 할 행동은?",
+            answers: [
+                { text: "유튜브나 인스타 보며 말씀 잊어버리기", correct: false },
+                { text: "오늘 나를 지켜주실 하나님을 신뢰하며 단톡방에 '아멘' 남기기! 🙏", correct: true }
+            ]
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+
+    function startQuiz() {
+        currentQuestionIndex = 0;
+        showQuestion(quizData[currentQuestionIndex]);
+    }
+
+    function showQuestion(quiz) {
+        document.getElementById('feedback').innerText = '';
+        document.getElementById('next-button').style.display = 'none';
+        document.getElementById('question').innerText = quiz.question;
+        const container = document.getElementById('answer-buttons');
+        container.innerHTML = '';
+        
+        quiz.answers.forEach(answer => {
+            const button = document.createElement('button');
+            button.innerText = answer.text;
+            button.classList.add('btn');
+            button.addEventListener('click', () => selectAnswer(answer));
+            container.appendChild(button);
+        });
+    }
+
+    function selectAnswer(answer) {
+        const feedback = document.getElementById('feedback');
+        if(answer.correct) {
+            feedback.innerText = "🎉 정답입니다! 아주 잘 관찰했어요!";
+            feedback.style.color = "#2ecc71";
+            document.getElementById('next-button').style.display = 'block';
+        } else {
+            feedback.innerText = "❌ 다시 한번 본문을 꼼꼼히 읽어보세요!";
+            feedback.style.color = "#e74c3c";
+        }
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if(currentQuestionIndex < quizData.length) {
+            showQuestion(quizData[currentQuestionIndex]);
+        } else {
+            document.getElementById('quiz-box').innerHTML = "<h2>축하합니다! 🥳<br>오늘의 시편 매일성경 퀘스트를 완수하셨습니다.<br><br>이제 오늘 하루 말씀대로 승리하세요!</h2>";
+        }
+    }
+
+    startQuiz();
+</script>
+</body>
+</html>
